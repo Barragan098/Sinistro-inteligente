@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sinistro Inteligente - Sicredi{% endblock %}</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        // Configuração customizada do Tailwind para incluir a paleta de cores do Sicredi
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sicredi-green': '#6BA539',
+                        'sicredi-light-green': '#A4D65E',
+                        'sicredi-gray': '#F7F9F6',
+                        'sicredi-text': '#2E2E2E',
+                    }
+                },
+                fontFamily: {
+                    'sans': ['Poppins', 'sans-serif'],
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sicredi-gray font-sans text-sicredi-text">
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://www.sicredi.com.br/site/assets/images/logo-sicredi.svg" alt="Logo Sicredi" class="h-8 mr-4">
+                <h1 class="text-xl font-semibold text-sicredi-green">Plataforma Sinistro Inteligente</h1>
+            </div>
+            {% if sinistro_id %}
+            <div class="text-right">
+                <span class="text-sm">Sinistro Nº:</span>
+                <span class="font-bold text-sicredi-green">{{ sinistro_id }}</span>
+            </div>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white mt-12 py-4 text-center text-sm text-gray-500">
+        <p>&copy; 2025 Sicredi - INOVA 2025. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Scripts JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

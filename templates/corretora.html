@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Painel da Corretora - Sinistro {{ sinistro_id }}{% endblock %}
+
+{% block content %}
+<div class="bg-white p-8 rounded-xl shadow-lg">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h2 class="text-2xl font-bold text-sicredi-green">Painel da Corretora</h2>
+            <p class="text-gray-600">Acompanhe e gerencie o processo de sinistro.</p>
+        </div>
+        <button id="release-button" class="bg-sicredi-light-green text-sicredi-green font-semibold py-2 px-4 rounded-lg hover:bg-opacity-80 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed" disabled>
+            Liberar para Seguradora
+        </button>
+    </div>
+
+    <!-- Abas de Navegação -->
+    <div class="border-b border-gray-200">
+        <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+            <a href="#" id="tab-docs" class="border-sicredi-green text-sicredi-green whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                Documentos
+            </a>
+            <a href="#" id="tab-chat" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                Chat com Seguradora
+            </a>
+            <a href="#" id="tab-alerts" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                Alertas
+            </a>
+        </nav>
+    </div>
+
+    <!-- Conteúdo das Abas -->
+    <div class="mt-6">
+        <!-- Aba de Documentos -->
+        <div id="content-docs">
+            <h3 class="font-semibold mb-2">Progresso do Envio: <span id="progress-text" class="font-bold text-sicredi-green">0%</span></h3>
+            <div class="w-full bg-gray-200 rounded-full mb-6">
+                <div id="progress-bar" class="bg-sicredi-green text-xs p-1 leading-none rounded-full" style="width: 0%"></div>
+            </div>
+            <div id="document-list-corretora" class="space-y-3">
+                <!-- Lista de documentos será preenchida via JS -->
+            </div>
+        </div>
+
+        <!-- Aba de Chat (Simulado) -->
+        <div id="content-chat" class="hidden">
+            <div class="border rounded-lg p-4 h-96 flex flex-col">
+                <div id="chat-history" class="flex-grow overflow-y-auto mb-4 space-y-4">
+                    <!-- Mensagens do chat aqui -->
+                    <div class="flex items-start">
+                        <div class="bg-gray-200 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm">Olá! Estamos aguardando o envio do Boletim de Ocorrência para prosseguir.</p>
+                            <span class="text-xs text-gray-500 block text-right mt-1">Seguradora - 10:30</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex">
+                    <input type="text" id="chat-input" class="w-full border p-2 rounded-l-lg" placeholder="Digite sua mensagem...">
+                    <button id="chat-send" class="bg-sicredi-green text-white px-4 rounded-r-lg">Enviar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba de Alertas -->
+        <div id="content-alerts" class="hidden">
+            <div class="space-y-3">
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md">
+                    <p><span class="font-bold">Pendente:</span> Envio do Boletim de Ocorrência está atrasado.</p>
+                </div>
+                 <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded-md">
+                    <p><span class="font-bold">Info:</span> Pacote de documentos liberado para a seguradora.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const documentos = JSON.parse('{{ documentos|tojson|safe }}');
+</script>
+{% endblock %}

@@ -1,0 +1,32 @@
+/* Adiciona estilos personalizados que complementam o Tailwind CSS */
+
+/* Estilo para o corpo da página, garantindo que a fonte Poppins seja o padrão */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F7F9F6; /* cinza-claro Sicredi */
+    color: #2E2E2E; /* texto Sicredi */
+}
+
+/* Efeito de transição suave em botões e links */
+a, button {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Estiliza a barra de rolagem para ser mais sutil */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #A4D65E; /* verde-claro Sicredi */
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6BA539; /* verde Sicredi */
+}

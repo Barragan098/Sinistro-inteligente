@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Acesso à Plataforma - Sinistro Inteligente{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center min-h-[60vh]">
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+        <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold text-sicredi-green">Acessar Plataforma de Sinistro</h2>
+            <p class="text-gray-600 mt-2">Informe os dados para continuar.</p>
+        </div>
+
+        <form id="login-form">
+            <!-- Campo para Número do Sinistro -->
+            <div class="mb-6">
+                <label for="sinistro-id" class="block text-sm font-medium text-gray-700 mb-2">Número do Sinistro (ID)</label>
+                <input type="text" id="sinistro-id" name="sinistro-id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-sicredi-green focus:border-sicredi-green" placeholder="Ex: 202512345" required>
+            </div>
+
+            <!-- Seletor de Perfil -->
+            <div class="mb-6">
+                <label for="perfil" class="block text-sm font-medium text-gray-700 mb-2">Selecione seu Perfil</label>
+                <select id="perfil" name="perfil" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-sicredi-green focus:border-sicredi-green" required>
+                    <option value="" disabled selected>Escolha uma opção</option>
+                    <option value="segurado">Segurado / Terceiro</option>
+                    <option value="corretora">Corretora</option>
+                    <option value="seguradora">Seguradora</option>
+                    <option value="alertas">Central de Alertas</option>
+                </select>
+            </div>
+
+            <!-- Botão de Acesso -->
+            <button type="submit" class="w-full bg-sicredi-green text-white py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-colors">
+                Acessar Plataforma
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Adiciona um listener ao formulário para redirecionar o usuário na submissão
+    document.getElementById('login-form').addEventListener('submit', function(event) {
+        event.preventDefault(); // Previne o envio padrão do formulário
+
+        const sinistroId = document.getElementById('sinistro-id').value;
+        const perfil = document.getElementById('perfil').value;
+
+        // Validação simples
+        if (sinistroId && perfil) {
+            // Redireciona para a URL correta (ex: /segurado/202512345)
+            window.location.href = `/${perfil}/${sinistroId}`;
+        } else {
+            alert('Por favor, preencha todos os campos.');
+        }
+    });
+</script>
+{% endblock %}

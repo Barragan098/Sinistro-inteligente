@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Área do Segurado - Sinistro {{ sinistro_id }}{% endblock %}
+
+{% block content %}
+<div class="bg-white p-8 rounded-xl shadow-lg">
+    <h2 class="text-2xl font-bold text-sicredi-green mb-2">Área do Segurado / Terceiro</h2>
+    <p class="text-gray-600 mb-6">Envie os documentos necessários para dar continuidade ao seu processo.</p>
+
+    <!-- Barra de Progresso -->
+    <div class="mb-8">
+        <h3 class="font-semibold mb-2">Progresso do Envio</h3>
+        <div class="w-full bg-gray-200 rounded-full">
+            <div id="progress-bar" class="bg-sicredi-green text-xs font-medium text-blue-100 text-center p-1 leading-none rounded-full" style="width: 0%">0%</div>
+        </div>
+    </div>
+
+    <!-- Lista de Documentos -->
+    <div id="document-list" class="space-y-4">
+        <!-- Os documentos serão renderizados aqui via JavaScript -->
+    </div>
+</div>
+
+<!-- Modal para Upload de Arquivo -->
+<div id="upload-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+    <div class="bg-white p-6 rounded-lg shadow-xl w-full max-w-md">
+        <h3 class="text-xl font-semibold mb-4">Enviar Documento: <span id="modal-doc-name" class="text-sicredi-green"></span></h3>
+        <form id="upload-form">
+            <input type="file" name="documento" class="w-full border p-2 rounded-lg" required>
+            <input type="hidden" id="modal-doc-id" name="documento_id">
+            <div class="mt-6 flex justify-end space-x-4">
+                <button type="button" id="cancel-upload" class="px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-400">Cancelar</button>
+                <button type="submit" class="px-4 py-2 bg-sicredi-green text-white rounded-lg hover:bg-opacity-90">Enviar</button>
+            </div>
+        </form>
+        <p class="text-xs text-gray-500 mt-4">
+            Simulação: para testar um documento inválido, envie um arquivo com "blur" ou "ilegivel" no nome.
+        </p>
+    </div>
+</div>
+
+<!-- Toast de Notificação -->
+<div id="toast" class="fixed bottom-5 right-5 bg-sicredi-green text-white py-2 px-4 rounded-lg shadow-lg hidden transition-opacity duration-300">
+    <p id="toast-message"></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Passa a lista de documentos do Flask (Python) para o JavaScript
+    const documentos = JSON.parse('{{ documentos|tojson|safe }}');
+</script>
+{% endblock %}
