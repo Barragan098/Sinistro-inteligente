@@ -1,0 +1,34 @@
+# Local secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials/
+secrets/
+
+# Personal documents and runtime data
+uploads/
+instance/
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+*.pdf
+*.xlsx
+*.xls
+*.csv
+*.zip
+
+# Python and local tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
